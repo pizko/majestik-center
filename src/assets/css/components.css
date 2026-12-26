@@ -1,5 +1,5 @@
 /* Шапка */
-.top{display:flex;align-items:center;gap:32px;padding:12px var(--pad);position:relative;z-index:20;background:var(--stage);color:var(--white)}
+.top{display:flex;align-items:center;gap:32px;padding:12px var(--pad);position:relative;z-index:20;background:var(--white);color:var(--stage)}
 .logo{font:500 34px/1 var(--head);letter-spacing:-.01em;text-decoration:none;padding:9px 0}
 .nav{display:flex;gap:4px clamp(18px,2.2vw,36px);margin-inline:auto}
 .nav a,.top-tel{text-decoration:none;padding:12px 0;font-size:17px;white-space:nowrap}
@@ -15,21 +15,28 @@
 @keyframes under{from{background-size:0 1px}to{background-size:100% 1px}}
 .acts{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
 
-/* Обложка: дети на сцене и взрослые на занятии рядом */
-.hero{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);min-height:clamp(560px,80svh,880px);background:var(--stage);color:var(--white)}
-.hero-text{align-self:end;padding:48px 0 clamp(40px,7svh,76px) var(--pad);position:relative;z-index:1}
-.hero h1{font-size:clamp(54px,6.5vw,118px);line-height:.94;letter-spacing:-.02em}
-.hero h1 span{display:block;animation:line .55s var(--ease) both}
-.hero h1 span+span{animation-delay:.07s}
+/* Обложка: три окна, в каждом танцуют */
+.hero{display:flex;flex-direction:column;min-height:max(640px,calc(100svh - 72px));background:var(--white);position:relative}
+.hero-text{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 40px;align-items:center;padding:clamp(8px,1.6vw,24px) var(--pad) clamp(18px,2vw,30px)}
+.hero h1{grid-column:1/-1;font-size:clamp(46px,7.4vw,168px);line-height:.95;letter-spacing:-.022em;white-space:nowrap;animation:line .55s var(--ease) both}
 @keyframes line{from{transform:translateY(14px);opacity:.01}to{transform:none;opacity:1}}
-.hero p{font-size:clamp(18px,1.35vw,23px);margin:22px 0 30px;max-width:23em}
-.hero .btn{background:var(--white);color:var(--stage)}
-.hero .btn:hover{background:var(--paper)}
-.hero-pics{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,.6vw,12px)}
-.hero-pics figure{position:relative;overflow:hidden}
-.hero-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;animation:settle 1.1s var(--ease) both}
-.hero-pics figure:first-child img{object-position:47% 50%}
-@keyframes settle{from{transform:scale(1.035)}to{transform:none}}
+.hero p{font-size:clamp(18px,1.35vw,23px);max-width:31em}
+.wnds{position:relative;flex:1;display:flex;gap:clamp(5px,.55vw,10px);min-height:320px}
+.wnd{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:#fff;text-decoration:none;transition:flex-grow .75s var(--ease);animation:open 1s var(--ease) both}
+.wnd:nth-child(2){animation-delay:.12s}.wnd:nth-child(3){animation-delay:.24s}
+@keyframes open{from{clip-path:inset(46% 0 46% 0)}to{clip-path:inset(0)}}
+.wnd img,.wnd video,.kreml-pic img,.kreml-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{opacity:0;transition:opacity .35s}
+video.is-live{opacity:1}
+.wnd::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#14131500,#141315b8)}
+.wnd b{position:absolute;z-index:1;left:clamp(14px,2vw,36px);bottom:clamp(14px,1.8vw,30px);font:500 clamp(28px,4.4vw,84px)/.95 var(--head);letter-spacing:-.015em;transition:translate .6s var(--ease)}
+@media (hover:hover){.wnd:hover{flex-grow:1.75}.wnd:hover b{translate:0 -6px}}
+.wnd:focus-visible{flex-grow:1.75;outline:4px solid var(--wine);outline-offset:-4px}
+.wnd-para :is(img,video){object-position:34% 50%}
+.stop{position:absolute;z-index:3;right:12px;bottom:12px;width:44px;height:44px;padding:0;background:#141315a6;border:0;cursor:pointer}
+.stop::before{content:"";position:absolute;inset:14px 15px;border:solid #fff;border-width:0 4px}
+.stop[aria-pressed=true]::before{inset:13px 13px 13px 17px;border-width:9px 0 9px 15px;border-color:transparent #fff}
+.stop:hover{background:var(--stage)}
 
 /* Вступление фото при прокрутке */
 .tile,.scene>*,.team>*,.since>*{transition:opacity .7s var(--ease),translate .7s var(--ease)}
@@ -50,6 +57,9 @@
 .tile-big,.tile:not([class*=" "]):nth-child(-n+2){grid-column:span 3}
 .tile-one{grid-column:span 6}
 .tile a{display:block;text-decoration:none}
+.tile a{position:relative}
+.tile video{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none}
+.tile-big video{aspect-ratio:5/4}.tile-one video{aspect-ratio:2/1}
 .tile picture{display:block;overflow:hidden;background:var(--paper);margin-bottom:16px}
 .tile img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .9s var(--ease)}
 .tile-big img,.tile:not([class*=" "]):nth-child(-n+2) img{aspect-ratio:5/4}
@@ -60,15 +70,22 @@
 .tile span{color:var(--soft);display:block;margin-top:6px}
 .tile[data-id=hiphop] img{object-position:16% 50%}.tile[data-id=moddance] img{object-position:62% 30%}.tile[data-id=yoga] img{object-position:46% 50%}.tile[data-id=zumba] img{object-position:44% 40%}.tile[data-id=theatrestudio] img{object-position:78% 60%}.tile[data-id=stretching] img{object-position:50% 34%}
 
-/* Сцена */
-.scene{background:var(--stage);color:var(--white);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
-.scene-a{grid-column:1/7}
-.scene-a img{width:100%;aspect-ratio:1/1.06;object-fit:cover}
-.scene-text{grid-column:7/13;padding:clamp(56px,6vw,110px) var(--pad) clamp(56px,6vw,110px) 5vw;display:grid;gap:22px;align-content:start}
+/* Сцена: видео из окна раскрывается на весь экран. --p от 0 до 1 ставит dance.js */
+.kreml{background:var(--stage);color:var(--white);position:relative}
+.kreml-pin{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px 6vw;align-items:end;padding:clamp(60px,8vw,130px) var(--pad) clamp(44px,5vw,84px);overflow:hidden}
+.kreml-pic{position:absolute;inset:0}
+.kreml-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#14131500 20%,#141315e0 90%),linear-gradient(270deg,#141315a0,#14131500 55%)}
+.kreml h2{position:relative;font-size:clamp(48px,7.2vw,136px);line-height:.93}
+.kreml-text{position:relative;display:grid;gap:18px}
+.js-stage{height:250svh}
+.js-stage .kreml-pin{position:sticky;top:0;height:100svh}
+.js-stage .kreml-pic{clip-path:inset(calc((1 - var(--p))*20%) calc((1 - var(--p))*27%) calc((1 - var(--p))*32%))}
+.js-stage .kreml-pic>*{transform:scale(calc(1.18 - var(--p)*.18))}
+.js-stage .kreml-text{opacity:var(--q);translate:0 calc((1 - var(--q))*40px)}
+.kreml a:hover{color:#fff}
 figcaption{font-size:16px;color:var(--soft);margin-top:10px}
-.scene figcaption{color:var(--dim)}
 .wins li{border-top:1px solid #faf8f338}
-.wins a{display:block;padding:15px 0;text-decoration:none;color:var(--dim)}
+.wins a{display:block;padding:11px 0;text-decoration:none;color:#e3ded6}
 .wins b{display:table;font:500 clamp(26px,2vw,36px)/1.1 var(--head);color:var(--white);background-position:0 100%}
 .wins a:hover b{background-size:100% 1px}
 
@@ -196,22 +213,26 @@ body:not(.home) .tiles{padding:0 var(--pad) clamp(64px,7vw,120px)}
   .menu summary{list-style:none;cursor:pointer;padding:12px 0 12px 24px;font-weight:500}
   .menu summary::-webkit-details-marker{display:none}
   .menu[open] summary{text-decoration:underline;text-underline-offset:6px}
-  .menu nav{position:absolute;inset:100% 0 auto;width:100%;background:var(--stage);border-top:1px solid #faf8f338;display:grid;padding:14px var(--pad) 34px;font:500 36px/1.1 var(--head)}
+  .menu nav{position:absolute;inset:100% 0 auto;width:100%;background:var(--white);border-top:1px solid var(--line);box-shadow:0 30px 40px #14131522;display:grid;padding:14px var(--pad) 34px;font:500 36px/1.1 var(--head)}
   .menu nav a{padding:10px 0;text-decoration:none}
   .chron a{grid-template-columns:minmax(0,1fr) auto}
   .chron b{grid-column:1/-1;grid-row:2}
 }
 @media (max-width:860px){
-  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .hero-pics{order:-1;height:min(34svh,330px)}
-  .hero-text{padding:22px var(--pad) 34px}
-  .hero h1{font-size:clamp(45px,12.4vw,92px)}
-  .hero p{margin:14px 0 20px}
-  .scene,.team,.since,.ask,.dir,.person-pic,.story,.foot-in,.contact,.slots{grid-template-columns:minmax(0,1fr)}
-  .scene>*{grid-column:1;grid-row:auto}
-  .scene{gap:0}
-  .scene-text{padding:44px var(--pad)}
-  .scene-a img{aspect-ratio:1}
+  .hero{min-height:0}
+  .hero-text{display:contents}
+  .hero h1{order:0;white-space:normal;font-size:clamp(45px,13vw,96px);padding:6px var(--pad) 16px}
+  .hero p{order:2;padding:18px var(--pad) 16px}
+  .hero .acts{order:3;padding:0 var(--pad) 34px}
+  .wnds{order:1;flex:none;height:min(41svh,370px);min-height:0}
+  .wnd.is-wide{flex-grow:2.3}
+  .wnd b{font-size:clamp(20px,5.8vw,40px);left:10px;bottom:12px}
+  .stop{right:6px;bottom:auto;top:6px}
+  .kreml-pin{grid-template-columns:minmax(0,1fr);align-content:end;gap:18px}
+  .kreml-pic::after{background:linear-gradient(#14131500 12%,#141315d0 42%,#141315f2)}
+  .js-stage{height:210svh}
+  .js-stage .kreml-pic{clip-path:inset(calc((1 - var(--p))*14%) calc((1 - var(--p))*10%) calc((1 - var(--p))*46%))}
+  .team,.since,.ask,.dir,.person-pic,.story,.foot-in,.contact,.slots{grid-template-columns:minmax(0,1fr)}
   .team-text{padding-inline:var(--pad)}
   .since figure{max-width:320px}
   .dir-pic{order:-1}.dir-pic img{height:auto;aspect-ratio:5/4}
@@ -222,7 +243,7 @@ body:not(.home) .tiles{padding:0 var(--pad) clamp(64px,7vw,120px)}
 }
 @media (max-width:600px){
   .tiles .tile{grid-column:1/-1}
-  .tiles .tile img{aspect-ratio:5/4}
+  .tiles .tile img,.tiles .tile video{aspect-ratio:5/4}
   .filter,.pad .filter{width:100%}.filter fieldset{flex-wrap:nowrap;justify-content:space-between;gap:10px}
   .filter span{font-size:clamp(16px,4.4vw,18px)}
   .work,.people-page .names{grid-template-columns:minmax(0,1fr)}

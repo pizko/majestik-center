@@ -19,7 +19,7 @@ for (const f of files) {
   const ids = [...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   ids.filter((x, i) => ids.indexOf(x) !== i).forEach((x) => bad("дубль id " + x));
   for (const m of s.matchAll(/<img(?![^>]*\salt=)[^>]*>/g)) bad("img без alt " + m[0].slice(0, 80));
-  const urls = [...s.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+  const urls = [...s.matchAll(/(?<![-\w])(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
   for (const m of s.matchAll(/srcset="([^"]+)"/g)) urls.push(...m[1].split(",").map((x) => x.trim().split(" ")[0]));
   for (const u of urls) {
     if (/^(https?:|mailto:|tel:)/.test(u)) continue;

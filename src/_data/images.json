@@ -1,14 +1,44 @@
 {
-"vzroslye": {
-"w": 1400,
-"h": 1931,
+"v-deti": {
+"w": 900,
+"h": 720,
+"widths": [
+320,
+640,
+900
+],
+"src": "stock/full/v-deti.jpg"
+},
+"v-vzroslye": {
+"w": 900,
+"h": 720,
+"widths": [
+320,
+640,
+900
+],
+"src": "stock/full/v-vzroslye.jpg"
+},
+"v-para": {
+"w": 900,
+"h": 720,
+"widths": [
+320,
+640,
+900
+],
+"src": "stock/full/v-para.jpg"
+},
+"v-kreml": {
+"w": 1152,
+"h": 648,
 "widths": [
 320,
 640,
 960,
-1400
+1152
 ],
-"src": "stock/full/smiling-dancer.jpg"
+"src": "stock/full/v-kreml.jpg"
 },
 "urok": {
 "w": 1800,

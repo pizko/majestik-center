@@ -3,37 +3,38 @@ layout: base.njk
 title: Школа танцев в Раменском для детей и взрослых — Majestik
 description: Сравните направления Majestik, познакомьтесь с педагогами и уточните расписание занятий в Раменском.
 bodyClass: home
-scripts: [catalog.js, reveal.js, form.js]
+scripts: [catalog.js, dance.js, reveal.js, form.js]
 ---
 <section class="hero" itemscope itemtype="https://schema.org/DanceSchool">
   <meta itemprop="name" content="Majestik"><meta itemprop="url" content="{{ '/' | abs }}"><meta itemprop="telephone" content="{{ site.phone }}"><meta itemprop="foundingDate" content="2009-11"><meta itemprop="areaServed" content="Раменское">
   <div class="hero-text">
-    <h1><span>Школа танцев Majestik </span><span>в&nbsp;Раменском</span></h1>
+    <h1>Школа танцев Majestik в&nbsp;Раменском</h1>
     <p>Танцы, акробатика и театральная студия для детей и взрослых. С опытом и без.</p>
     <div class="acts"><a class="btn" href="#zapis">Записаться на занятие</a><a class="link" href="#napravleniya">Выбрать направление</a></div>
   </div>
-  <div class="hero-pics">
-    <figure>{% pic "folk", "Дети из школы Majestik танцуют на сцене в народных костюмах", "(min-width: 861px) 32vw, 50vw", "eager" %}</figure>
-    <figure>{% pic "vzroslye", "Взрослая группа на занятии: девушка улыбается и тянет руку вверх", "(min-width: 861px) 30vw, 50vw", "eager" %}</figure>
+  <div class="wnds" data-windows>
+    {% for w in [["child","deti","Детям","Мальчик танцует у оранжевой стены"],["adult","vzroslye","Взрослым","Танцор в жёлтой футболке исполняет хип-хоп"],["couple","para","Для пары","Взрослая пара танцует и смеётся"]] %}<a class="wnd wnd-{{ w[1] }}" href="#napravleniya" data-pick="{{ w[0] }}">{% pic "v-" + w[1], w[3], "(min-width: 861px) 45vw, 60vw", "eager" %}<video data-src="{{ w[1] }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>{{ w[2] }}</b></a>{% endfor %}
+    <button class="stop" type="button" data-stop aria-pressed="false" aria-label="Остановить видео" hidden></button>
   </div>
-</section>
+  </section>
 
 <section class="block" id="napravleniya">
   <div class="block-head"><h2>Чему научиться</h2>{% include "filter.njk" %}</div>
   {% include "catalog.njk" %}
 </section>
 
-<section class="scene">
-  <figure class="scene-a">{% pic "galaktika-kv", "Группа Majestik на сцене фестиваля «Танцевальная Галактика»", "(min-width: 900px) 46vw, 100vw" %}</figure>
-  <div class="scene-text">
+<section class="kreml" data-stage>
+  <div class="kreml-pin">
+    <div class="kreml-pic">{% pic "v-kreml", "Группы Majestik на сцене Кремлёвского дворца в синих лучах света", "100vw" %}<video data-src="kreml" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <h2>Ученики выходят на&nbsp;большую сцену</h2>
+    <div class="kreml-text">
     <p>Группы ездят на фестивали и привозят награды. В феврале 2020 года 75 воспитанников танцевали в Государственном Кремлёвском дворце.</p>
     <ul class="wins">
       <li><a href="/galaktika/"><b>Гран-при</b> «Танцевальная Галактика», 2021</a></li>
       <li><a href="/crimea/"><b>Два Гран-при</b> «Ритмы осени», Крым, 2021</a></li>
       <li><a href="/angels/"><b>Кремлёвский дворец</b> концерт «Таланты России!», 2020</a></li>
     </ul>
-    <a class="more" href="/event/">Все события</a>
+    <a class="more" href="/event/">Все события</a></div>
   </div>
 </section>
 

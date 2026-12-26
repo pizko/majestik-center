@@ -1,3 +1,3 @@
 <ul class="tiles" data-catalog>
-{% for d in directions %}{% if not d.hidden %}<li class="tile" data-id="{{ d.id }}" data-who="{{ d.who }}"><a href="{{ d.url }}" data-goal="direction_select" data-goal-id="{{ d.id }}">{% pic d.photo, "", "(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" %}<b>{{ d.name }}</b><span>{{ d.line }}</span></a></li>{% endif %}{% endfor %}
+{% for d in directions %}{% if not d.hidden %}<li class="tile" data-id="{{ d.id }}" data-who="{{ d.who }}"><a href="{{ d.url }}" data-goal="direction_select" data-goal-id="{{ d.id }}">{% pic d.photo, "", "(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" %}{% if d.video %}<video data-src="t-{{ d.id }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>{% endif %}<b>{{ d.name }}</b><span>{{ d.line }}</span></a></li>{% endif %}{% endfor %}
 </ul>
