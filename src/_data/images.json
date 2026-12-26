@@ -1,14 +1,26 @@
 {
-"hero": {
-"w": 1800,
-"h": 1200,
+"vzroslye": {
+"w": 1400,
+"h": 1931,
 "widths": [
 320,
 640,
 960,
+1400
+],
+"src": "stock/full/smiling-dancer.jpg"
+},
+"urok": {
+"w": 1800,
+"h": 1201,
+"widths": [
+320,
+640,
+960,
+1440,
 1800
 ],
-"src": "stock/full/dancer-jumps.jpg"
+"src": "stock/full/studio-dance-rehearsal.jpg"
 },
 "popdance": {
 "w": 1200,
@@ -45,14 +57,14 @@
 },
 "moddance": {
 "w": 1500,
-"h": 1000,
+"h": 1001,
 "widths": [
 320,
 640,
 960,
 1500
 ],
-"src": "stock/full/modern-dancer-jumps.jpg"
+"src": "stock/full/dance-rehearsal-pose.jpg"
 },
 "ofp": {
 "w": 1500,
@@ -121,25 +133,14 @@
 },
 "zumba": {
 "w": 1500,
-"h": 1001,
+"h": 1000,
 "widths": [
 320,
 640,
 960,
 1500
 ],
-"src": "stock/full/dance-rehearsal-pose.jpg"
-},
-"zal": {
-"w": 1600,
-"h": 1068,
-"widths": [
-320,
-640,
-960,
-1600
-],
-"src": "stock/full/studio-dance-rehearsal.jpg"
+"src": "stock/full/dancer-tossing-hair.jpg"
 },
 "folk": {
 "w": 600,
@@ -153,6 +154,15 @@
 "galaktika": {
 "w": 600,
 "h": 348,
+"widths": [
+320,
+600
+],
+"src": "img-mj/m004.jpg"
+},
+"galaktika-kv": {
+"w": 600,
+"h": 528,
 "widths": [
 320,
 600

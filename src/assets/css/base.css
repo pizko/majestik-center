@@ -1,24 +1,25 @@
-@font-face{font-family:Geologica;src:url(../fonts/geologica-cyrillic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:Geologica;src:url(../fonts/geologica-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Sofia Condensed";src:url(../fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Condensed";src:url(../fonts/sofia-sans-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
 @font-face{font-family:Golos;src:url(../fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Golos;src:url(../fonts/golos-text-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
-/* Цвета со старого плаката школы: малиновый и сливовый */
-:root{--ink:#2a1338;--pink:#c2126a;--plum:#4a1a63;--mist:#f4eff6;--line:#2a133826;--soft:#6a5a74;--r:16px;--pad:clamp(20px,5vw,88px);--head:Geologica,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+/* «Из зала на сцену»: тёмная сцена, дневная репетиция, редкий винный акцент */
+:root{--stage:#141315;--white:#faf8f3;--paper:#ede9e2;--wine:#782d46;--soft:#5f5953;--dim:#b9b3ab;--line:#14131530;--pad:clamp(20px,6vw,112px);--head:"Sofia Condensed","Arial Narrow",Arial,sans-serif;--ease:cubic-bezier(.22,.7,.2,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:400 clamp(17px,.5vw + 12px,20px)/1.55 Golos,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--stage);font:400 clamp(17px,.45vw + 12.5px,20px)/1.58 Golos,Arial,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0;min-width:0}
 ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--head);font-weight:600;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(30px,3.7vw,58px)}
+h1,h2,h3{font-family:var(--head);font-weight:500;letter-spacing:-.012em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(42px,5vw,86px)}
 p{text-wrap:pretty}
-a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{color:var(--pink)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .vh{position:absolute;margin:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.skip{position:absolute;left:12px;top:-80px;background:var(--plum);color:#fff;padding:12px 18px;z-index:50}
+.skip{position:absolute;left:12px;top:-80px;background:var(--white);color:var(--stage);padding:12px 18px;z-index:50}
 .skip:focus{top:12px}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.42s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}@view-transition{navigation:none}}

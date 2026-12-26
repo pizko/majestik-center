@@ -3,15 +3,18 @@ layout: base.njk
 title: Школа танцев в Раменском для детей и взрослых — Majestik
 description: Сравните направления Majestik, познакомьтесь с педагогами и уточните расписание занятий в Раменском.
 bodyClass: home
-scripts: [catalog.js, form.js]
+scripts: [catalog.js, reveal.js, form.js]
 ---
 <section class="hero" itemscope itemtype="https://schema.org/DanceSchool">
   <meta itemprop="name" content="Majestik"><meta itemprop="url" content="{{ '/' | abs }}"><meta itemprop="telephone" content="{{ site.phone }}"><meta itemprop="foundingDate" content="2009-11"><meta itemprop="areaServed" content="Раменское">
-  <div class="hero-pic">{% pic "hero", "Танцовщица в высоком прыжке в светлом зале", "100vw", "eager" %}</div>
   <div class="hero-text">
-    <h1>Школа танцев Majestik в&nbsp;Раменском</h1>
+    <h1><span>Школа танцев Majestik </span><span>в&nbsp;Раменском</span></h1>
     <p>Танцы, акробатика и театральная студия для детей и взрослых. С опытом и без.</p>
-    <div class="acts"><a class="btn" href="#zapis">Записаться на занятие</a><a class="btn btn-line" href="#napravleniya">Выбрать направление</a></div>
+    <div class="acts"><a class="btn" href="#zapis">Записаться на занятие</a><a class="link" href="#napravleniya">Выбрать направление</a></div>
+  </div>
+  <div class="hero-pics">
+    <figure>{% pic "folk", "Дети из школы Majestik танцуют на сцене в народных костюмах", "(min-width: 861px) 32vw, 50vw", "eager" %}</figure>
+    <figure>{% pic "vzroslye", "Взрослая группа на занятии: девушка улыбается и тянет руку вверх", "(min-width: 861px) 30vw, 50vw", "eager" %}</figure>
   </div>
 </section>
 
@@ -21,7 +24,7 @@ scripts: [catalog.js, form.js]
 </section>
 
 <section class="scene">
-  <figure>{% pic "folk", "Воспитанницы Majestik танцуют на сцене в народных костюмах", "(min-width: 900px) 50vw, 100vw" %}</figure>
+  <figure class="scene-a">{% pic "galaktika-kv", "Группа Majestik на сцене фестиваля «Танцевальная Галактика»", "(min-width: 900px) 46vw, 100vw" %}</figure>
   <div class="scene-text">
     <h2>Ученики выходят на&nbsp;большую сцену</h2>
     <p>Группы ездят на фестивали и привозят награды. В феврале 2020 года 75 воспитанников танцевали в Государственном Кремлёвском дворце.</p>
@@ -34,15 +37,15 @@ scripts: [catalog.js, form.js]
   </div>
 </section>
 
-<section class="block team">
+<section class="team">
+  <figure>{% pic "urok", "Группа повторяет движение за педагогом в зале", "(min-width: 900px) 58vw, 100vw" %}</figure>
   <div class="team-text"><h2>Кто преподаёт</h2>
   <ul class="names">{% for t in teachers %}{% if not t.past %}<li>{% if t.url %}<a href="{{ t.url }}"><b>{{ t.name }}</b></a>{% else %}<b>{{ t.name }}</b>{% endif %}<span>{{ t.role }}</span></li>{% endif %}{% endfor %}</ul></div>
-  <figure>{% pic "zal", "Занятие в танцевальном зале с зеркалами", "(min-width: 900px) 50vw, 100vw" %}</figure>
 </section>
 
 <section class="since">
-  <h2>Школа работает с&nbsp;2009 года</h2>
-  <div><p>Александр Казаков открыл в Раменском первые семь групп и сам вёл все занятия. За десять лет клуб вырос в центр, где занимались сотни детей и взрослых.</p><a class="more" href="/aboutus/">История школы</a></div>
+  <div><h2>Школа работает с&nbsp;2009 года</h2><p>Александр Казаков открыл в Раменском первые семь групп и сам вёл все занятия. За десять лет клуб вырос в центр, где занимались сотни детей и взрослых.</p><a class="more" href="/aboutus/">История школы</a></div>
+  <figure>{% pic "kazakov", "Александр Казаков, основатель школы", "(min-width: 900px) 30vw, 70vw" %}<figcaption>Александр Казаков</figcaption></figure>
 </section>
 
 <section class="ask" id="zapis"><div class="ask-side"><h2>Запишитесь на&nbsp;первое занятие</h2><p>Скажите, кто будет заниматься и был ли опыт. Мы подскажем группу и время.</p><p><a class="ask-tel" href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p></div>{% include "form.njk" %}</section>
