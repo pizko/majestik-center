@@ -1,9 +1,8 @@
 <footer class="foot">
   <div class="foot-in">
-    <p class="foot-call"><a href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p>
+    <div><p class="foot-name">Majestik</p><p>{{ site.full }}<br>Раменское, Московская область</p></div>
     <nav aria-label="В подвале">{% for n in site.nav %}<a href="{{ n[0] }}">{{ n[1] }}</a>{% endfor %}<a href="/student/">Ученики</a></nav>
-    <p><a href="{{ site.vk }}" rel="noopener">ВКонтакте</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-    <p>{{ site.full }}<br>Раменское, Московская область</p>
+    <div><p class="foot-call"><a href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.vk }}" rel="noopener">ВКонтакте</a></p></div>
   </div>
-  <div class="foot-mark" aria-hidden="true">{% for l in letters %}<svg viewBox="0 0 {{ l.w }} {{ l.h }}" preserveAspectRatio="none"><path d="{{ l.d }}"/></svg>{% endfor %}</div>
+  <p class="foot-note">Часть фотографий на сайте демонстрационные.</p>
 </footer>

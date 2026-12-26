@@ -9,8 +9,8 @@ crumb: Педагоги
 {% include "crumbs.njk" %}
 <h1 class="page-h">Педагоги</h1>
 <section class="people people-page">
-  <ul class="names">{% for t in teachers %}{% if not t.past %}<li>{% if t.url %}<a href="{{ t.url }}">{% else %}<span class="names-off">{% endif %}<b>{{ t.name }}</b><span>{{ t.role }}</span>{% if t.url %}</a>{% else %}</span>{% endif %}</li>{% endif %}{% endfor %}</ul>
+  <ul class="names">{% for t in teachers %}{% if not t.past %}<li>{% if t.url %}<a href="{{ t.url }}"><b>{{ t.name }}</b></a>{% else %}<b>{{ t.name }}</b>{% endif %}<span>{{ t.role }}</span></li>{% endif %}{% endfor %}</ul>
   <h2>Преподавали в разные годы</h2>
-  <ul class="names names-s">{% for t in teachers %}{% if t.past %}<li><a href="{{ t.url }}"><b>{{ t.name }}</b><span>{{ t.role }}</span></a></li>{% endif %}{% endfor %}</ul>
+  <ul class="names names-s">{% for t in teachers %}{% if t.past %}<li><a href="{{ t.url }}"><b>{{ t.name }}</b></a><span>{{ t.role }}</span></li>{% endif %}{% endfor %}</ul>
   <p class="note">Состав указан на 2023 год. Кто ведёт группы сейчас, подскажет администратор: <a href="tel:{{ site.tel }}">{{ site.phone }}</a>.</p>
 </section>

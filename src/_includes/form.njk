@@ -1,11 +1,10 @@
-<form class="trial" data-trial novalidate>
-  <h2 id="trial-title">Обсудить первое занятие</h2>
-  <div class="field"><label for="f-name">Ваше имя</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Напишите, как к вам обращаться.</p></div>
+<form class="trial" data-trial novalidate aria-label="Заявка на первое занятие">
+    <div class="field"><label for="f-name">Ваше имя</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Напишите, как к вам обращаться.</p></div>
   <div class="field"><label for="f-tel">Телефон</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required aria-describedby="e-tel"><p class="err" id="e-tel" hidden>Нужен номер из 11 цифр, например +7 900 000-00-00.</p></div>
   <div class="field"><label for="f-dir">Направление</label><select id="f-dir" name="direction"><option value="">Пока не знаю</option>{% for d in directions %}<option value="{{ d.id }}"{% if d.id == picked %} selected{% endif %}>{{ d.name }}</option>{% endfor %}</select></div>
   <div class="field"><label for="f-msg">Комментарий, если нужно</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
   <div class="field check"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><label for="f-ok">Согласен на обработку данных, чтобы мне перезвонили</label><p class="err" id="e-ok" hidden>Без согласия мы не сможем перезвонить.</p></div>
-  <button class="btn btn-dark" type="submit">Отправить заявку</button>
+  <button class="btn" type="submit">Отправить заявку</button>
   <p class="form-note">Это предпросмотр сайта: форма проверяет поля, но никуда не отправляет данные. Записаться можно по телефону <a href="tel:{{ site.tel }}">{{ site.phone }}</a>.</p>
   <p class="form-done" role="status" tabindex="-1" hidden>Поля заполнены верно. В предпросмотре заявка не отправлена — позвоните нам: <a href="tel:{{ site.tel }}">{{ site.phone }}</a>.</p>
 </form>

@@ -1,0 +1,1 @@
+<form class="filter" data-picker><fieldset><legend class="vh">Для кого</legend>{% for o in [["","Все"],["child","Детям"],["adult","Взрослым"],["couple","Для пары"]] %}<label><input type="radio" name="who" value="{{ o[0] }}"{% if loop.first %} checked{% endif %}><span>{{ o[1] }}</span></label>{% endfor %}</fieldset><p class="vh" role="status" data-result></p></form>

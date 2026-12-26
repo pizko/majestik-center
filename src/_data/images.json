@@ -1,4 +1,146 @@
 {
+"hero": {
+"w": 1800,
+"h": 1200,
+"widths": [
+320,
+640,
+960,
+1800
+],
+"src": "stock/full/dancer-jumps.jpg"
+},
+"popdance": {
+"w": 1200,
+"h": 800,
+"widths": [
+320,
+640,
+960,
+1200
+],
+"src": "img-kn/img_2107.jpg"
+},
+"classchore": {
+"w": 1500,
+"h": 1000,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/two-dancers-kick-high.jpg"
+},
+"hiphop": {
+"w": 1500,
+"h": 1000,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/women-who-dance.jpg"
+},
+"moddance": {
+"w": 1500,
+"h": 1000,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/modern-dancer-jumps.jpg"
+},
+"ofp": {
+"w": 1500,
+"h": 1000,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/ladies-strong-squat.jpg"
+},
+"acrobatics": {
+"w": 1200,
+"h": 800,
+"widths": [
+320,
+640,
+960,
+1200
+],
+"src": "img-kn/img_2082.jpg"
+},
+"stretching": {
+"w": 1300,
+"h": 1884,
+"widths": [
+320,
+640,
+960,
+1300
+],
+"src": "stock/full/woman-stretching-on-yoga-mat.jpg"
+},
+"yoga": {
+"w": 1500,
+"h": 1340,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/yoga-forearm-stand.jpg"
+},
+"theatrestudio": {
+"w": 859,
+"h": 672,
+"widths": [
+320,
+640,
+859
+],
+"src": "img-kn/photo_5382292998206908250_y_1.jpg"
+},
+"weddance": {
+"w": 1500,
+"h": 1001,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/bride-and-groom-taking-a-moment.jpg"
+},
+"zumba": {
+"w": 1500,
+"h": 1001,
+"widths": [
+320,
+640,
+960,
+1500
+],
+"src": "stock/full/dance-rehearsal-pose.jpg"
+},
+"zal": {
+"w": 1600,
+"h": 1068,
+"widths": [
+320,
+640,
+960,
+1600
+],
+"src": "stock/full/studio-dance-rehearsal.jpg"
+},
 "folk": {
 "w": 600,
 "h": 600,

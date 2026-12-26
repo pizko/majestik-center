@@ -1,11 +1,3 @@
-<div class="cat" data-catalog>
-  <ul class="cat-list">
-  {% for d in directions %}{% if not d.hidden %}
-    <li class="cat-row" data-id="{{ d.id }}" data-who="{{ d.who }}" data-goals="{{ d.goals }}"><a href="{{ d.url }}" data-goal="direction_select" data-goal-id="{{ d.id }}"><span class="cat-name">{{ d.name }}</span><span class="cat-line">{{ d.line }}</span></a></li>
-  {% endif %}{% endfor %}
-  </ul>
-  <figure class="floor" aria-hidden="true">
-    {% for d in directions %}{% if not d.hidden %}<svg viewBox="0 0 400 400" data-floor="{{ d.id }}"{% if not loop.first %} hidden{% endif %}><path class="floor-ghost" d="{{ d.path }}"/><path class="floor-path" pathLength="1" d="{{ d.path }}"/><circle class="floor-dot" r="11"/></svg>{% endif %}{% endfor %}
-    <figcaption>Рисунок танца: <b data-floor-name>эстрадный танец</b></figcaption>
-  </figure>
-</div>
+<ul class="tiles" data-catalog>
+{% for d in directions %}{% if not d.hidden %}<li class="tile" data-id="{{ d.id }}" data-who="{{ d.who }}"><a href="{{ d.url }}" data-goal="direction_select" data-goal-id="{{ d.id }}">{% pic d.photo, "", "(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw" %}<b>{{ d.name }}</b><span>{{ d.line }}</span></a></li>{% endif %}{% endfor %}
+</ul>

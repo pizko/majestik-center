@@ -4,7 +4,7 @@ pagination: { data: directions, size: 1, alias: d }
 permalink: "/{{ d.id }}/"
 bodyClass: paper
 parent: ["/direction/", "Направления"]
-scripts: [catalog.js, form.js]
+scripts: [form.js]
 eleventyComputed:
   title: "{{ d.title }}{% if d.id != 'hiphop' %} | Majestik{% endif %}"
   description: "{{ d.desc }}"
@@ -13,8 +13,8 @@ eleventyComputed:
 ---
 {% include "crumbs.njk" %}
 <article class="dir">
-  <div class="dir-head"><h1 class="page-h">{{ d.name }}</h1><p class="dir-line">{{ d.line }}</p></div>
-  <figure class="floor floor-big" aria-hidden="true"><svg viewBox="0 0 400 400" data-floor="{{ d.id }}"><path class="floor-ghost" d="{{ d.path }}"/><path class="floor-path" pathLength="1" d="{{ d.path }}"/><circle class="floor-dot" r="11"/></svg><figcaption>Рисунок танца</figcaption></figure>
+  <div class="dir-head"><h1 class="page-h">{{ d.name }}</h1><p class="dir-line">{{ d.line }}</p><p><a class="btn" href="#zapis">Узнать о группе</a></p></div>
+  <figure class="dir-pic">{% pic d.photo, d.alt, "(min-width: 900px) 55vw, 100vw", "eager" %}</figure>
   <div class="dir-body">
     {% for p in d.text %}<p>{{ p }}</p>{% endfor %}
     <h2>Над чем работают</h2>
@@ -24,5 +24,5 @@ eleventyComputed:
     {% if d.teacher %}{% set t = teachers | find("id", d.teacher) %}<h2>Педагог</h2><p><a href="{{ t.url }}">{{ t.name }}</a>. {{ t.role }}{% if t.past %} (состав 2023 года, уточните){% endif %}.</p>{% endif %}
   </div>
 </article>
-<section class="ask" id="zapis"><div class="ask-side"><p class="ask-big">{{ d.name }}: узнать о&nbsp;группе</p><p>Направление уже выбрано в форме. Его можно поменять.</p></div>{% include "form.njk" %}</section>
+<section class="ask" id="zapis"><div class="ask-side"><h2>{{ d.name }}: узнать о&nbsp;группе</h2><p>Направление уже выбрано в форме. Его можно поменять.</p></div>{% include "form.njk" %}</section>
 <nav class="next" aria-label="Другие направления">{% for x in directions %}{% if x.id != d.id and not x.hidden %}<a href="{{ x.url }}">{{ x.short or x.name }}</a>{% endif %}{% endfor %}</nav>

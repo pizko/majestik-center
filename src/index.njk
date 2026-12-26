@@ -3,63 +3,46 @@ layout: base.njk
 title: Школа танцев в Раменском для детей и взрослых — Majestik
 description: Сравните направления Majestik, познакомьтесь с педагогами и уточните расписание занятий в Раменском.
 bodyClass: home
-scripts: [hero.js, catalog.js, formation.js, form.js]
+scripts: [catalog.js, form.js]
 ---
 <section class="hero" itemscope itemtype="https://schema.org/DanceSchool">
   <meta itemprop="name" content="Majestik"><meta itemprop="url" content="{{ '/' | abs }}"><meta itemprop="telephone" content="{{ site.phone }}"><meta itemprop="foundingDate" content="2009-11"><meta itemprop="areaServed" content="Раменское">
+  <div class="hero-pic">{% pic "hero", "Танцовщица в высоком прыжке в светлом зале", "100vw", "eager" %}</div>
   <div class="hero-text">
     <h1>Школа танцев Majestik в&nbsp;Раменском</h1>
-    <div class="hero-side">
-      <p>Для детей и взрослых. Выберите, с чего начать: с первого движения или с подготовки к сцене.</p>
-      <div class="acts"><a class="btn btn-dark" href="#podbor">Подобрать занятие</a><a class="btn btn-line" href="/sheduler/">Смотреть расписание</a></div>
-    </div>
+    <p>Танцы, акробатика и театральная студия для детей и взрослых. С опытом и без.</p>
+    <div class="acts"><a class="btn" href="#zapis">Записаться на занятие</a><a class="btn btn-line" href="#napravleniya">Выбрать направление</a></div>
   </div>
-  <div class="count" data-count aria-hidden="true">
-    {% for l in letters %}<div class="count-cell"><svg viewBox="0 0 {{ l.w }} {{ l.h }}" preserveAspectRatio="none"><path d="{{ l.d }}"/></svg><span>{{ loop.index }}</span></div>{% endfor %}
-  </div>
-  <div class="hero-foot"><button class="beat" type="button" data-beat aria-pressed="false"><span class="beat-dot" aria-hidden="true"></span><span data-beat-label>Включить счёт</span></button><p>Восемь букв, восемь счётов. С них начинается любая связка.</p></div>
 </section>
 
-<section class="pick" id="podbor">
-  <div class="pick-head"><h2>Кто будет заниматься?</h2>
-  <form class="pick-form" data-picker>
-    <fieldset><legend class="vh">Кто</legend>
-      {% for o in [["","Показать всё"],["child","Ребёнок"],["adult","Я"],["couple","Мы вдвоём"]] %}<label class="chip"><input type="radio" name="who" value="{{ o[0] }}"{% if loop.first %} checked{% endif %}><span>{{ o[1] }}</span></label>{% endfor %}</fieldset>
-    <fieldset><legend>Что важнее</legend>
-      {% for o in [["","Любая цель"],["rhythm","Ритм"],["stage","Сцена"],["fit","Физическая форма"]] %}<label class="chip chip-s"><input type="radio" name="goal" value="{{ o[0] }}"{% if loop.first %} checked{% endif %}><span>{{ o[1] }}</span></label>{% endfor %}</fieldset>
-    <p class="pick-result" role="status" data-result></p>
-  </form></div>
+<section class="block" id="napravleniya">
+  <div class="block-head"><h2>Чему научиться</h2>{% include "filter.njk" %}</div>
   {% include "catalog.njk" %}
 </section>
 
-<section class="kreml" data-formation>
-  <canvas class="kreml-canvas" aria-hidden="true"></canvas>
-  <div class="kreml-text">
-    <h2>75 детей на&nbsp;сцене Кремля</h2>
-    <p>2 февраля 2020 года центр показал в Государственном Кремлёвском дворце постановку «Ангелы в нас живут». Каждая точка здесь — один танцор.</p>
-    <div class="kreml-acts" role="group" aria-label="Построение"><button type="button" data-form="lines" aria-pressed="false">Линии</button><button type="button" data-form="circle" aria-pressed="false">Круг</button><button type="button" data-form="wings" aria-pressed="true">Крылья</button></div>
-    <a class="more" href="/angels/">Как это было</a>
+<section class="scene">
+  <figure>{% pic "folk", "Воспитанницы Majestik танцуют на сцене в народных костюмах", "(min-width: 900px) 50vw, 100vw" %}</figure>
+  <div class="scene-text">
+    <h2>Ученики выходят на&nbsp;большую сцену</h2>
+    <p>Группы ездят на фестивали и привозят награды. В феврале 2020 года 75 воспитанников танцевали в Государственном Кремлёвском дворце.</p>
+    <ul class="wins">
+      <li><a href="/galaktika/"><b>Гран-при</b> «Танцевальная Галактика», 2021</a></li>
+      <li><a href="/crimea/"><b>Два Гран-при</b> «Ритмы осени», Крым, 2021</a></li>
+      <li><a href="/angels/"><b>Кремлёвский дворец</b> концерт «Таланты России!», 2020</a></li>
+    </ul>
+    <a class="more" href="/event/">Все события</a>
   </div>
 </section>
 
-<section class="story">
-  <figure class="story-pic">{% pic "folk", "Воспитанницы Majestik в народных костюмах исполняют танец на сцене", "(min-width: 900px) 45vw, 100vw" %}</figure>
-  <div class="story-text">
-    <h2>Началось с&nbsp;семи групп и&nbsp;одного педагога</h2>
-    <p>В ноябре 2009 года Александр Казаков открыл первые группы в Раменском. На занятия пришли дети трёх и четырёх лет, и все семь групп он вёл сам.</p>
-    <p>Клуб вырос в центр с двадцатью группами, филиалами и своими постановками. Многие ученики связали жизнь с танцем.</p>
-    <dl class="years">
-      <div><dt>2012–2018</dt><dd>Гран-при и призовые места фестиваля «СоюзМультОрто»</dd></div>
-      <div><dt>2019</dt><dd>Премия «Golden Apple», Санкт-Петербург</dd></div>
-      <div><dt>2021</dt><dd>Гран-при «Танцевальной Галактики» и два Гран-при в Крыму</dd></div>
-    </dl>
-    <a class="more" href="/aboutus/">Вся история</a>
-  </div>
+<section class="block team">
+  <div class="team-text"><h2>Кто преподаёт</h2>
+  <ul class="names">{% for t in teachers %}{% if not t.past %}<li>{% if t.url %}<a href="{{ t.url }}"><b>{{ t.name }}</b></a>{% else %}<b>{{ t.name }}</b>{% endif %}<span>{{ t.role }}</span></li>{% endif %}{% endfor %}</ul></div>
+  <figure>{% pic "zal", "Занятие в танцевальном зале с зеркалами", "(min-width: 900px) 50vw, 100vw" %}</figure>
 </section>
 
-<section class="people">
-  <h2>Педагоги</h2>
-  <ul class="names">{% for t in teachers %}{% if not t.past %}<li>{% if t.url %}<a href="{{ t.url }}">{% else %}<span class="names-off">{% endif %}<b>{{ t.name }}</b><span>{{ t.role }}</span>{% if t.url %}</a>{% else %}</span>{% endif %}</li>{% endif %}{% endfor %}</ul>
+<section class="since">
+  <h2>Школа работает с&nbsp;2009 года</h2>
+  <div><p>Александр Казаков открыл в Раменском первые семь групп и сам вёл все занятия. За десять лет клуб вырос в центр, где занимались сотни детей и взрослых.</p><a class="more" href="/aboutus/">История школы</a></div>
 </section>
 
-<section class="ask" id="zapis"><div class="ask-side"><p class="ask-big">Позвоните, и мы подскажем группу</p><p><a class="ask-tel" href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p><p>Расскажите, кто будет заниматься и был ли опыт. Дни и свободные места назовём сразу.</p></div>{% include "form.njk" %}</section>
+<section class="ask" id="zapis"><div class="ask-side"><h2>Запишитесь на&nbsp;первое занятие</h2><p>Скажите, кто будет заниматься и был ли опыт. Мы подскажем группу и время.</p><p><a class="ask-tel" href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p></div>{% include "form.njk" %}</section>

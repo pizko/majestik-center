@@ -7,7 +7,7 @@ const key = "majestik-direction", dir = form.elements.direction;
 try { if (!dir.value && sessionStorage.getItem(key)) dir.value = sessionStorage.getItem(key); } catch {}
 dir.addEventListener("change", () => { try { sessionStorage.setItem(key, dir.value); } catch {} });
 form.addEventListener("focusin", () => goal("trial_start"), { once: true });
-for (const k in rules) form.elements[k].addEventListener("change", () => { if (form.elements[k].hasAttribute("aria-invalid")) test(k); });
+for (const k in rules) form.elements[k].addEventListener("input", () => { if (form.elements[k].hasAttribute("aria-invalid")) test(k); });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const bad = Object.keys(rules).filter((k) => !test(k)), done = form.querySelector(".form-done");
