@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination: { data: events, size: 1, alias: e }
+permalink: "/{{ e.id }}/"
+bodyClass: paper
+parent: ["/event/", "События"]
+eleventyComputed:
+  title: "{{ e.title }} | Majestik"
+  description: "{{ e.desc }}"
+  crumb: "{{ e.title }}"
+---
+{% include "crumbs.njk" %}
+<article class="report" itemscope itemtype="https://schema.org/Article">
+  <p class="report-when"><time itemprop="datePublished" datetime="{{ e.date }}">{{ e.when }}</time>, {{ e.place }}</p>
+  <h1 class="page-h" itemprop="headline">{{ e.title }}</h1>
+  <meta itemprop="author" content="Majestik">
+  {% if e.img %}<figure>{% pic e.img, e.alt, "(min-width: 900px) 600px, 100vw", "eager" %}</figure>{% endif %}
+  <div class="report-body" itemprop="articleBody">{% for p in e.text %}<p>{{ p }}</p>{% endfor %}{% if e.more %}<p><a href="{{ e.more }}">Отчёт о мастер-классах</a></p>{% endif %}</div>
+  {% if e.results.length %}<h2>Результаты</h2><dl class="results">{% for r in e.results %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}</dl>{% endif %}
+</article>
+<nav class="next" aria-label="Другие события">{% for x in events %}{% if x.id != e.id %}<a href="/{{ x.id }}/">{{ x.title }}</a>{% endif %}{% endfor %}</nav>

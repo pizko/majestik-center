@@ -1,0 +1,7 @@
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteRule ^contact/?$ /contactus/ [R=301,L,QSD]
+RewriteRule ^timetable/?$ /sheduler/ [R=301,L]
+RewriteRule ^events/.+$ /sheduler/ [R=301,L]
+RewriteRule ^test/?$ - [G]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]

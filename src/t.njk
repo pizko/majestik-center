@@ -1,0 +1,17 @@
+---js
+{
+  layout: "base.njk",
+  pagination: { data: "teachers", size: 1, alias: "t", before: (a) => a.filter((x) => x.url) },
+  permalink: "/{{ t.id }}/", bodyClass: "paper", parent: ["/teacher/", "Педагоги"],
+  eleventyComputed: { title: "{{ t.full }} — {{ 'акробатика' if t.id == 'acrobat' else 'педагог' }} | Majestik", description: "{{ t.desc }}", crumb: "{{ t.name }}" }
+}
+---
+{% include "crumbs.njk" %}
+<article class="person{% if t.img %} person-pic{% endif %}" itemscope itemtype="https://schema.org/Person">
+  <h1 class="page-h" itemprop="name">{{ t.name }}</h1>
+  <p class="dir-line" itemprop="jobTitle">{{ t.role }}</p>
+  {% if t.img %}<figure>{% pic t.img, t.full, "(min-width: 900px) 35vw, 90vw", "eager" %}</figure>{% endif %}
+  <div class="person-body"><p class="person-lead">{{ t.lead }}</p>{% for p in t.text %}<p>{{ p }}</p>{% endfor %}
+  {% if t.facts.length %}<dl class="years">{% for f in t.facts %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endfor %}</dl>{% endif %}
+  <p class="note">Сведения с сайта школы за {{ t.year }} год.</p></div>
+</article>

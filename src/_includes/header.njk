@@ -1,0 +1,6 @@
+<header class="top">
+  <a class="logo" href="/" aria-label="Majestik, на главную">Majestik</a>
+  <nav class="nav" aria-label="Основная">{% for n in site.nav %}<a href="{{ n[0] }}"{% if page.url == n[0] %} aria-current="page"{% endif %}>{{ n[1] }}</a>{% endfor %}</nav>
+  <a class="top-tel" href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a>
+  <details class="menu"><summary>Меню</summary><nav aria-label="Мобильная">{% for n in site.nav %}<a href="{{ n[0] }}">{{ n[1] }}</a>{% endfor %}<a href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></nav></details>
+</header>

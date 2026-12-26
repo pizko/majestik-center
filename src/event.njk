@@ -1,0 +1,12 @@
+---
+layout: base.njk
+permalink: /event/
+title: События и победы школы танцев Majestik
+description: "Хроника Majestik 2019–2021: Кремлёвский дворец, Гран-при фестивалей, мастер-классы Ильшата Шабаева и городские праздники."
+bodyClass: paper
+crumb: События
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">События</h1>
+<p class="lead">Выступления, награды и праздники центра с 2019 по 2021 год.</p>
+<ol class="chron">{% for e in events %}<li><a href="/{{ e.id }}/"><time datetime="{{ e.date }}">{{ e.when }}</time><b>{{ e.title }}</b><span>{{ e.place }}</span></a></li>{% endfor %}</ol>

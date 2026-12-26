@@ -1,0 +1,29 @@
+{
+"folk": {
+"w": 600,
+"h": 600,
+"widths": [
+320,
+600
+],
+"src": "img-mj/m006.jpg"
+},
+"galaktika": {
+"w": 600,
+"h": 348,
+"widths": [
+320,
+600
+],
+"src": "img-mj/m004.jpg"
+},
+"kazakov": {
+"w": 700,
+"h": 896,
+"widths": [
+320,
+700
+],
+"src": "img-nt/kazakov.jpg"
+}
+}

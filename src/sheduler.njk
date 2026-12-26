@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /sheduler/
+title: Расписание занятий Majestik в Раменском
+description: Уточните дни и время групп Majestik по вашему направлению. Администратор подскажет ближайшее занятие и свободные места.
+bodyClass: paper
+crumb: Расписание
+picked: ""
+scripts: [form.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Расписание</h1>
+<p class="lead">Сетка нового сезона ещё не опубликована. Выберите направление, и мы назовём дни, время и свободные места.</p>
+<ul class="slots">{% for d in directions %}{% if not d.hidden %}<li><button type="button" data-set-direction="{{ d.id }}">{{ d.name }}<span>Уточнить время</span></button></li>{% endif %}{% endfor %}</ul>
+<section class="ask" id="zapis"><div class="ask-side"><p class="ask-big">Быстрее всего — по&nbsp;телефону</p><p><a class="ask-tel" href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p></div>{% include "form.njk" %}</section>

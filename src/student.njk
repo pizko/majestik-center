@@ -1,0 +1,13 @@
+---
+layout: base.njk
+permalink: /student/
+title: Ученики Majestik — номера и результаты конкурсов
+description: Танцевальные номера учеников Majestik и награды, которые они принесли на фестивалях 2021 года.
+bodyClass: paper
+crumb: Ученики
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Ученики</h1>
+<p class="lead">Лучше всего об учениках рассказывают их номера. Здесь то, с чем центр выходил на сцену в 2021 году.</p>
+<figure class="wide">{% pic "galaktika", "Группа Majestik в финальной позе на сцене «Танцевальной Галактики»", "(min-width: 900px) 600px, 100vw", "eager" %}<figcaption>Фестиваль «Танцевальная Галактика», 2021</figcaption></figure>
+<dl class="results">{% for e in events %}{% for r in e.results %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}, <a href="/{{ e.id }}/">{{ e.when }}</a></dd></div>{% endfor %}{% endfor %}</dl>

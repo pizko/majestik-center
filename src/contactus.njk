@@ -1,0 +1,20 @@
+---
+layout: base.njk
+permalink: /contactus/
+title: Контакты школы танцев Majestik в Раменском
+description: "Телефон, почта и ВКонтакте школы танцев Majestik. Адреса филиалов в Раменском и посёлке Развилка."
+bodyClass: paper
+crumb: Контакты
+picked: ""
+scripts: [form.js]
+---
+{% include "crumbs.njk" %}
+<h1 class="page-h">Контакты</h1>
+<p class="contact-tel"><a href="tel:{{ site.tel }}" data-goal="phone_click">{{ site.phone }}</a></p>
+<div class="contact">
+  <section><h2>Раменское</h2><p>ул. Интернациональная, 20,<br>Раменский колледж, ОСП-2</p><p>Пн–пт 10:00–22:00, сб 10:00–20:00</p><p><a href="https://yandex.ru/maps/?text=Раменское, Интернациональная улица, 20" rel="noopener">Построить маршрут</a></p></section>
+  <section><h2>Развилка</h2><p>посёлок Развилка, 40,<br>Развилковская школа</p><p>Пн, вт, ср, пт 17:00–21:00</p><p><a href="https://yandex.ru/maps/?text=посёлок Развилка, 40" rel="noopener">Построить маршрут</a></p></section>
+  <section><h2>Написать</h2><p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p><p><a href="{{ site.vk }}" rel="noopener">Группа ВКонтакте</a></p></section>
+</div>
+<p class="note">Адреса и часы указаны на октябрь 2022 года. Позвоните перед первым визитом.</p>
+<section class="ask" id="zapis"><div class="ask-side"><p class="ask-big">Оставьте номер, мы&nbsp;перезвоним</p></div>{% include "form.njk" %}</section>
